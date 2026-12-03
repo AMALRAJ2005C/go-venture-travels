@@ -1,0 +1,1701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tour Packages | GoVenture Travels</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+
+    <style>
+
+        /* =========================
+           GLOBAL SETTINGS
+        ========================= */
+
+        :root {
+            --navy: #14243D;
+            --navy-light: #203653;
+            --cream: #F8F4EC;
+            --white: #FFFFFF;
+            --coral: #F07864;
+            --text: #253247;
+            --muted: #758092;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* =========================
+           NAVIGATION BAR
+        ========================= */
+
+        header {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .navbar {
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            color: var(--white);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: var(--coral);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--coral);
+        }
+
+        .nav-button {
+            background: var(--coral);
+            color: var(--white) !important;
+            padding: 12px 21px;
+            border-radius: 30px;
+        }
+
+        .nav-button:hover {
+            background: #e96752;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            min-height: 490px;
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(12, 29, 52, 0.90),
+                    rgba(12, 29, 52, 0.35)
+                ),
+                url('./south india.png');
+
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 750px;
+            padding: 90px 0;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-label {
+            color: var(--coral);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--coral);
+        }
+
+        .hero p {
+            color: #E1E6ED;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 27px;
+            border-radius: 35px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #e96752;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(240,120,100,0.3);
+        }
+
+
+        /* =========================
+           COMMON SECTION STYLES
+        ========================= */
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading span {
+            color: var(--coral);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            margin: 14px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           PACKAGE CARDS
+        ========================= */
+
+        .domestic {
+            background: var(--cream);
+        }
+
+        .international {
+            background: var(--white);
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(20,36,61,0.08);
+            transition: 0.4s;
+        }
+
+        .international .package-card {
+            background: var(--cream);
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 35px rgba(20,36,61,0.15);
+        }
+
+        .package-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-image img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .package-card:hover .package-image img {
+            transform: scale(1.08);
+        }
+
+        .package-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--coral);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 8px 13px;
+            border-radius: 20px;
+        }
+
+        .package-info {
+            padding: 22px;
+        }
+
+        .package-info h3 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .duration {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .package-info p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .package-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #E8E3DA;
+            padding-top: 17px;
+        }
+
+        .price {
+            color: var(--coral);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .book-link {
+            background: var(--navy);
+            color: var(--white);
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .book-link:hover {
+            background: var(--coral);
+        }
+
+
+        /* =========================
+           PACKAGE INCLUDES
+        ========================= */
+
+        .includes {
+            background: var(--navy);
+        }
+
+        .includes .section-heading h2 {
+            color: var(--white);
+        }
+
+        .includes .section-heading p {
+            color: #C5CFDB;
+        }
+
+        .include-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .include-card {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            background: var(--navy-light);
+            border: 1px solid #344A67;
+            border-radius: 14px;
+            padding: 23px;
+            transition: 0.3s;
+        }
+
+        .include-card:hover {
+            border-color: var(--coral);
+            transform: translateY(-5px);
+        }
+
+        .include-icon {
+            min-width: 48px;
+            height: 48px;
+            background: #FCE6E0;
+            color: var(--coral);
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 22px;
+        }
+
+        .include-card h3 {
+            color: var(--white);
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           SPECIAL OFFERS
+        ========================= */
+
+        .offers {
+            background: var(--cream);
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #EAE4D9;
+            transition: 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--coral);
+        }
+
+        .offer-icon {
+            min-width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: #FCE6E0;
+            border-radius: 50%;
+            font-size: 26px;
+        }
+
+        .offer-card h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .offer-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           FEATURED PACKAGE
+        ========================= */
+
+        .featured {
+            background: var(--white);
+        }
+
+        .featured-box {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            background: var(--cream);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(20,36,61,0.08);
+        }
+
+        .featured-image {
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 45px;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: #FCE6E0;
+            color: var(--coral);
+            padding: 9px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .featured-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .featured-content p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .featured-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .featured-price {
+            color: var(--coral);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .featured-price small {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+
+        /* =========================
+           CTA SECTION
+        ========================= */
+
+        .cta {
+            background: var(--navy);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
+            margin-bottom: 18px;
+        }
+
+        .cta p {
+            color: #C5CFDB;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #0D1B2D;
+            color: var(--white);
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 45px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand span {
+            color: var(--coral);
+        }
+
+        footer p {
+            color: #B9C4D1;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        footer h3 {
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #B9C4D1;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--coral);
+        }
+
+        .copyright {
+            border-top: 1px solid #344257;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+
+        /* =========================
+           ANIMATIONS
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           TABLET RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .package-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .include-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================= */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                min-height: 75px;
+            }
+
+            .brand img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .brand h2 {
+                font-size: 19px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 25px;
+                gap: 22px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 420px;
+            }
+
+            .hero-content {
+                padding: 70px 0;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-image img {
+                height: 230px;
+            }
+
+            .include-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-box {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image,
+            .featured-image img {
+                min-height: 260px;
+                height: 260px;
+            }
+
+            .featured-content {
+                padding: 28px;
+            }
+
+            .featured-content h2 {
+                font-size: 29px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            .hero h1 {
+                font-size: 37px;
+            }
+
+            .offer-card {
+                padding: 18px;
+                gap: 12px;
+            }
+
+            .package-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <a href="./home.html" class="brand">
+
+                <img src="./goventure.png" alt="GoVenture Logo">
+
+                <h2>Go<span>Venture</span></h2>
+
+            </a>
+
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                ☰
+            </button>
+
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="./home.html">Home</a>
+
+                <a href="./about.html">About</a>
+
+                <a href="./package.html" class="active">Packages</a>
+
+                <a href="./gallery.html">Gallery</a>
+
+                <a href="./contact.html" class="nav-button">Contact Us</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================= -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        Find Your Perfect Journey
+                    </div>
+
+                    <h1>
+                        Explore Our
+                        <span>Tour Packages</span>
+                    </h1>
+
+                    <p>
+                        Choose your dream destination and discover
+                        exciting travel experiences. From peaceful
+                        getaways to international adventures,
+                        your next journey starts here.
+                    </p>
+
+                    <a href="#domestic" class="btn btn-primary">
+                        Explore Packages →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             DOMESTIC PACKAGES
+        ========================= -->
+
+        <section class="domestic" id="domestic">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span>Discover India</span>
+
+                    <h2>Domestic Tour Packages</h2>
+
+                    <p>
+                        Explore India's beautiful landscapes,
+                        beaches, mountains and cultural destinations.
+                    </p>
+
+                </div>
+
+
+                <div class="package-grid">
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="./goa.png" alt="Goa beach">
+
+                            <span class="package-tag">Beach Holiday</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Goa</h3>
+
+                            <div class="duration">📅 3 Days / 2 Nights</div>
+
+                            <p>
+                                Beautiful beaches, water sports
+                                and exciting coastal experiences.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹10,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="./kerala.png" alt="Kerala backwaters">
+
+                            <span class="package-tag">Nature Escape</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Kerala</h3>
+
+                            <div class="duration">📅 5 Days / 4 Nights</div>
+
+                            <p>
+                                Enjoy peaceful backwaters, green hills
+                                and beautiful natural scenery.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹18,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=85" alt="Manali mountains">
+
+                            <span class="package-tag">Mountain Trip</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Manali</h3>
+
+                            <div class="duration">📅 6 Days / 5 Nights</div>
+
+                            <p>
+                                Discover snow-covered mountains,
+                                valleys and adventure activities.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹22,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=85" alt="Kashmir valley">
+
+                            <span class="package-tag">Scenic Escape</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Kashmir</h3>
+
+                            <div class="duration">📅 7 Days / 6 Nights</div>
+
+                            <p>
+                                Experience stunning valleys, lakes
+                                and unforgettable mountain views.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹30,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             INTERNATIONAL PACKAGES
+        ========================= -->
+
+        <section class="international">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span>Explore Beyond Borders</span>
+
+                    <h2>International Tour Packages</h2>
+
+                    <p>
+                        Discover exciting international destinations
+                        and experience the beauty of the world.
+                    </p>
+
+                </div>
+
+
+                <div class="package-grid">
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="./dubai.png" alt="Dubai skyline">
+
+                            <span class="package-tag">Luxury Escape</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Dubai</h3>
+
+                            <div class="duration">📅 5 Days / 4 Nights</div>
+
+                            <p>
+                                Explore modern architecture, desert safaris
+                                and luxury shopping.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹65,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="./bali.png" alt="Bali tropical island">
+
+                            <span class="package-tag">Island Holiday</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Bali</h3>
+
+                            <div class="duration">📅 6 Days / 5 Nights</div>
+
+                            <p>
+                                Enjoy tropical beaches, beautiful temples
+                                and peaceful island life.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹55,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=85" alt="Singapore skyline">
+
+                            <span class="package-tag">City Adventure</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Singapore</h3>
+
+                            <div class="duration">📅 5 Days / 4 Nights</div>
+
+                            <p>
+                                Discover futuristic gardens,
+                                attractions and vibrant city life.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹72,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="package-card reveal">
+
+                        <div class="package-image">
+
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85" alt="Paris Eiffel Tower">
+
+                            <span class="package-tag">European Escape</span>
+
+                        </div>
+
+                        <div class="package-info">
+
+                            <h3>Paris</h3>
+
+                            <div class="duration">📅 7 Days / 6 Nights</div>
+
+                            <p>
+                                Experience iconic landmarks,
+                                beautiful streets and French culture.
+                            </p>
+
+                            <div class="package-bottom">
+
+                                <div class="price">₹1,20,000</div>
+
+                                <a href="./contact.html" class="book-link">Book Now</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             PACKAGE INCLUDES
+        ========================= -->
+
+        <section class="includes">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span>Travel Without Worries</span>
+
+                    <h2>Every Package Includes</h2>
+
+                    <p>
+                        Enjoy a comfortable and convenient journey
+                        with our essential travel services.
+                    </p>
+
+                </div>
+
+
+                <div class="include-grid">
+
+
+                    <div class="include-card reveal">
+
+                        <div class="include-icon">🏨</div>
+
+                        <h3>Hotel Accommodation</h3>
+
+                    </div>
+
+
+
+                    <div class="include-card reveal">
+
+                        <div class="include-icon">🍳</div>
+
+                        <h3>Daily Breakfast</h3>
+
+                    </div>
+
+
+
+                    <div class="include-card reveal">
+
+                        <div class="include-icon">🚘</div>
+
+                        <h3>Airport Pickup & Drop</h3>
+
+                    </div>
+
+
+
+                    <div class="include-card reveal">
+
+                        <div class="include-icon">🧭</div>
+
+                        <h3>Professional Tour Guide</h3>
+
+                    </div>
+
+
+
+                    <div class="include-card reveal">
+
+                        <div class="include-icon">📸</div>
+
+                        <h3>Sightseeing</h3>
+
+                    </div>
+
+
+
+                    <div class="include-card reveal">
+
+                        <div class="include-icon">🎧</div>
+
+                        <h3>24 × 7 Customer Support</h3>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SPECIAL OFFERS
+        ========================= -->
+
+        <section class="offers">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span>More Reasons To Travel</span>
+
+                    <h2>Special Offers</h2>
+
+                    <p>
+                        Enjoy extra benefits and make your next
+                        holiday even more exciting.
+                    </p>
+
+                </div>
+
+
+                <div class="offer-grid">
+
+
+                    <div class="offer-card reveal">
+
+                        <div class="offer-icon">🎉</div>
+
+                        <div>
+
+                            <h3>Group Booking Offer</h3>
+
+                            <p>
+                                Book 4 tickets and get 1 ticket free.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="offer-card reveal">
+
+                        <div class="offer-icon">🎓</div>
+
+                        <div>
+
+                            <h3>Student Discount</h3>
+
+                            <p>
+                                Enjoy a 20% discount for students.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="offer-card reveal">
+
+                        <div class="offer-icon">✈️</div>
+
+                        <div>
+
+                            <h3>Airport Pickup</h3>
+
+                            <p>
+                                Free airport pickup for international tours.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="offer-card reveal">
+
+                        <div class="offer-icon">🎒</div>
+
+                        <div>
+
+                            <h3>Family Travel Gift</h3>
+
+                            <p>
+                                Get a free travel bag with family packages.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             MOST POPULAR PACKAGE
+        ========================= -->
+
+        <section class="featured">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span>Traveller Favourite</span>
+
+                    <h2>Most Popular Package</h2>
+
+                    <p>
+                        Discover one of our favourite holiday experiences.
+                    </p>
+
+                </div>
+
+
+                <div class="featured-box reveal">
+
+
+                    <div class="featured-image">
+
+                        <img src="./goa.png" alt="Goa holiday beach">
+
+                    </div>
+
+
+                    <div class="featured-content">
+
+                        <span class="featured-badge">
+                            ★ Popular Choice
+                        </span>
+
+                        <h2>Goa Holiday Package</h2>
+
+                        <p>
+                            Experience the beauty of Goa with golden beaches,
+                            exciting water sports, beautiful sunsets
+                            and a memorable cruise dinner.
+                        </p>
+
+
+                        <div class="featured-details">
+
+                            <span>📅 3 Days / 2 Nights</span>
+
+                            <span>🏖️ Beach Holiday</span>
+
+                            <span>🌊 Water Sports</span>
+
+                        </div>
+
+
+                        <div class="featured-price">
+                            ₹10,000
+                            <small> / Per Person</small>
+                        </div>
+
+
+                        <a href="./contact.html" class="btn btn-primary">
+                            Book This Package →
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             CTA
+        ========================= -->
+
+        <section class="cta">
+
+            <div class="container reveal">
+
+                <h2>Ready For Your Next Adventure?</h2>
+
+                <p>
+                    Tell us where you want to go.
+                    We'll help you plan a memorable journey.
+                </p>
+
+                <a href="./contact.html" class="btn btn-primary">
+                    Contact Us Today →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-brand">
+
+                    <h2>Go<span>Venture</span> Travels</h2>
+
+                    <p>
+                        Discover new places, experience different cultures
+                        and create memories that last forever.
+                        Your journey begins with GoVenture.
+                    </p>
+
+                </div>
+
+
+
+                <div>
+
+                    <h3>Quick Links</h3>
+
+                    <div class="footer-links">
+
+                        <a href="./home.html">Home</a>
+
+                        <a href="./about.html">About Us</a>
+
+                        <a href="./package.html">Packages</a>
+
+                        <a href="./gallery.html">Gallery</a>
+
+                        <a href="./contact.html">Contact</a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div>
+
+                    <h3>Contact</h3>
+
+                    <p>📍 MG Road, Kochi, Kerala</p>
+
+                    <p>📞 +91 6238724318</p>
+
+                    <p>✉️ travel@explorer.com</p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="copyright">
+
+                <p>
+                    © 2026 GoVenture Travels. All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        // Mobile Navigation
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const navLinks = document.getElementById("navLinks");
+
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+
+        // Close Menu After Clicking a Link
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.textContent = "☰";
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // Scroll Reveal Animation
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+
+            threshold: 0.12
+
+        });
+
+
+        revealElements.forEach(function (element) {
+
+            observer.observe(element);
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

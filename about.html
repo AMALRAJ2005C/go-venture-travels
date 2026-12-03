@@ -1,0 +1,1872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | GoVenture Travels</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* RESET */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* COLOR THEME */
+
+        :root {
+
+            --navy: #14243A;
+            --navy-light: #203750;
+
+            --cream: #F7F2E8;
+            --cream-dark: #EDE4D5;
+
+            --coral: #F07868;
+
+            --white: #FFFFFF;
+            --text: #25364A;
+            --muted: #78818C;
+
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            background: var(--cream);
+
+            color: var(--text);
+
+            font-family: 'DM Sans', sans-serif;
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+
+        }
+
+
+        /* NAVIGATION */
+
+        header {
+
+            width: 100%;
+
+            background: var(--navy);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+
+        }
+
+
+        .navbar {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 15px 5%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: var(--cream);
+
+            text-decoration: none;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+
+        }
+
+
+        .logo span {
+            color: var(--coral);
+        }
+
+
+        .logo-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: var(--coral);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 23px;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 32px;
+
+            list-style: none;
+
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: var(--cream);
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+
+        .nav-links a:hover,
+        .nav-links .active {
+
+            color: var(--coral);
+
+        }
+
+
+        .menu-btn {
+
+            display: none;
+
+            background: none;
+
+            border: none;
+
+            color: white;
+
+            font-size: 28px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* HERO SECTION */
+
+        .hero {
+
+            min-height: 520px;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    rgba(20,36,58,0.95),
+                    rgba(20,36,58,0.55)
+                ),
+
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800");
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 80px 8%;
+
+        }
+
+
+        .hero-content {
+
+            max-width: 750px;
+
+            color: var(--white);
+
+            animation: fadeUp 1s ease;
+
+        }
+
+
+        .tag {
+
+            display: inline-block;
+
+            background: rgba(240,120,104,0.18);
+
+            color: var(--coral);
+
+            padding: 8px 18px;
+
+            border-radius: 30px;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .hero h1 {
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: clamp(42px, 6vw, 72px);
+
+            line-height: 1.15;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .hero h1 span {
+            color: var(--coral);
+        }
+
+
+        .hero p {
+
+            max-width: 580px;
+
+            color: #E1E6EC;
+
+            font-size: 17px;
+
+            margin-bottom: 32px;
+
+        }
+
+
+        .primary-btn {
+
+            display: inline-block;
+
+            background: var(--coral);
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 14px 30px;
+
+            border-radius: 8px;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+
+        }
+
+
+        .primary-btn:hover {
+
+            background: #E76353;
+
+            transform: translateY(-4px);
+
+            box-shadow: 0 10px 25px rgba(240,120,104,0.25);
+
+        }
+
+
+        /* COMMON SECTION */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1150px;
+
+            margin: auto;
+
+        }
+
+
+        .section {
+
+            padding: 90px 0;
+
+        }
+
+
+        .section-heading {
+
+            text-align: center;
+
+            margin-bottom: 55px;
+
+        }
+
+
+        .section-heading small {
+
+            color: var(--coral);
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: clamp(30px, 4vw, 43px);
+
+            color: var(--navy);
+
+            margin-top: 10px;
+
+        }
+
+
+        .section-heading p {
+
+            color: var(--muted);
+
+            max-width: 600px;
+
+            margin: 12px auto 0;
+
+        }
+
+
+        /* OUR STORY */
+
+        .story-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 65px;
+
+            align-items: center;
+
+        }
+
+
+        .story-image {
+
+            position: relative;
+
+        }
+
+
+        .story-image img {
+
+            width: 100%;
+
+            height: 430px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            box-shadow: 0 20px 45px rgba(20,36,58,0.15);
+
+        }
+
+
+        .experience {
+
+            position: absolute;
+
+            bottom: -20px;
+
+            right: -20px;
+
+            background: var(--coral);
+
+            color: white;
+
+            padding: 22px 30px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+        }
+
+
+        .experience h3 {
+
+            font-size: 32px;
+
+            line-height: 1.2;
+
+        }
+
+
+        .experience p {
+            font-size: 12px;
+        }
+
+
+        .story-content h2 {
+
+            font-family: 'Playfair Display', serif;
+
+            color: var(--navy);
+
+            font-size: 38px;
+
+            line-height: 1.3;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .story-content p {
+
+            color: var(--muted);
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .story-points {
+
+            list-style: none;
+
+            margin-top: 25px;
+
+        }
+
+
+        .story-points li {
+
+            margin-bottom: 13px;
+
+            font-weight: 600;
+
+            color: var(--navy);
+
+        }
+
+
+        .story-points li span {
+
+            color: var(--coral);
+
+            margin-right: 10px;
+
+        }
+
+
+        /* VISION AND MISSION */
+
+        .values-section {
+
+            background: var(--navy);
+
+        }
+
+
+        .values-section .section-heading h2 {
+            color: var(--cream);
+        }
+
+
+        .values-section .section-heading p {
+            color: #B8C2CE;
+        }
+
+
+        .values-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+
+        }
+
+
+        .value-card {
+
+            background: var(--navy-light);
+
+            padding: 38px 30px;
+
+            border-radius: 15px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            transition: 0.35s;
+
+        }
+
+
+        .value-card:hover {
+
+            transform: translateY(-10px);
+
+            border-color: var(--coral);
+
+        }
+
+
+        .value-icon {
+
+            font-size: 35px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .value-card h3 {
+
+            color: var(--cream);
+
+            font-family: 'Playfair Display', serif;
+
+            font-size: 24px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .value-card p {
+
+            color: #B8C2CE;
+
+            font-size: 14px;
+
+        }
+
+
+        /* TEAM */
+
+        .team-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 22px;
+
+        }
+
+
+        .team-card {
+
+            background: white;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            box-shadow: 0 8px 25px rgba(20,36,58,0.06);
+
+            transition: 0.3s;
+
+        }
+
+
+        .team-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow: 0 15px 35px rgba(20,36,58,0.12);
+
+        }
+
+
+        .team-card img {
+
+            width: 100%;
+
+            height: 230px;
+
+            object-fit: cover;
+
+        }
+
+
+        .team-info {
+
+            padding: 22px 15px;
+
+            text-align: center;
+
+        }
+
+
+        .team-info h3 {
+
+            color: var(--navy);
+
+            font-size: 17px;
+
+        }
+
+
+        .team-info p {
+
+            color: var(--coral);
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* JOURNEY */
+
+        .journey-section {
+
+            background: var(--cream-dark);
+
+        }
+
+
+        .timeline {
+
+            max-width: 750px;
+
+            margin: auto;
+
+            position: relative;
+
+        }
+
+
+        .timeline::before {
+
+            content: '';
+
+            position: absolute;
+
+            left: 90px;
+
+            top: 0;
+
+            height: 100%;
+
+            width: 2px;
+
+            background: var(--coral);
+
+        }
+
+
+        .timeline-item {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 45px;
+
+            margin-bottom: 35px;
+
+            position: relative;
+
+        }
+
+
+        .timeline-year {
+
+            min-width: 70px;
+
+            color: var(--coral);
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+        }
+
+
+        .timeline-content {
+
+            background: white;
+
+            padding: 20px 25px;
+
+            border-radius: 12px;
+
+            flex: 1;
+
+            box-shadow: 0 5px 20px rgba(20,36,58,0.05);
+
+        }
+
+
+        .timeline-content h3 {
+
+            color: var(--navy);
+
+            font-size: 18px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .timeline-content p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+        }
+
+
+        /* STATS */
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+
+            text-align: center;
+
+        }
+
+
+        .stat h2 {
+
+            font-family: 'Playfair Display', serif;
+
+            color: var(--coral);
+
+            font-size: 42px;
+
+        }
+
+
+        .stat p {
+
+            color: var(--navy);
+
+            font-weight: 700;
+
+        }
+
+
+        /* CTA */
+
+        .cta {
+
+            background: var(--navy);
+
+            text-align: center;
+
+            padding: 75px 20px;
+
+        }
+
+
+        .cta h2 {
+
+            font-family: 'Playfair Display', serif;
+
+            color: var(--cream);
+
+            font-size: clamp(30px, 4vw, 42px);
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .cta p {
+
+            color: #B8C2CE;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        /* FOOTER */
+
+        footer {
+
+            background: #101D2E;
+
+            color: white;
+
+            padding: 55px 8% 20px;
+
+        }
+
+
+        .footer-content {
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 2fr 1fr 1fr;
+
+            gap: 40px;
+
+        }
+
+
+        .footer-content h3 {
+
+            color: var(--cream);
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .footer-content p,
+        .footer-content a {
+
+            color: #AEB9C7;
+
+            font-size: 14px;
+
+            text-decoration: none;
+
+        }
+
+
+        .footer-links {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+        }
+
+
+        .footer-content a:hover {
+            color: var(--coral);
+        }
+
+
+        .copyright {
+
+            text-align: center;
+
+            border-top: 1px solid rgba(255,255,255,0.12);
+
+            margin-top: 40px;
+
+            padding-top: 20px;
+
+            color: #8996A6;
+
+            font-size: 13px;
+
+        }
+
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(25px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+        .reveal {
+
+            opacity: 0;
+
+            transform: translateY(25px);
+
+            transition: 0.8s ease;
+
+        }
+
+
+        .reveal.show {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+
+            .story-grid {
+                gap: 35px;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: var(--navy);
+
+                flex-direction: column;
+
+                padding: 25px;
+
+                gap: 22px;
+
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+
+                min-height: 470px;
+
+                padding: 65px 7%;
+
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .story-image img {
+                height: 300px;
+            }
+
+            .experience {
+                right: 10px;
+            }
+
+            .story-content h2 {
+                font-size: 31px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 13px;
+            }
+
+            .team-card img {
+                height: 170px;
+            }
+
+            .team-info {
+                padding: 15px 8px;
+            }
+
+            .timeline::before {
+                left: 60px;
+            }
+
+            .timeline-item {
+                gap: 20px;
+            }
+
+            .timeline-year {
+                min-width: 40px;
+                font-size: 15px;
+            }
+
+            .timeline-content {
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stat h2 {
+                font-size: 34px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+        }
+
+
+        /* SMALL PHONES */
+
+        @media (max-width: 380px) {
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+        }
+
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                scroll-behavior: auto !important;
+
+                animation-duration: 0.01ms !important;
+
+                transition-duration: 0.01ms !important;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="./home.html" class="logo">
+
+                <div class="logo-icon">✈</div>
+
+                Go<span>Venture</span>
+
+            </a>
+
+
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+
+                ☰
+
+            </button>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="./home.html">Home</a></li>
+
+                <li><a href="./about.html" class="active">About</a></li>
+
+                <li><a href="./package.html">Packages</a></li>
+
+                <li><a href="./gallery.html">Gallery</a></li>
+
+                <li><a href="./contact.html">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">DISCOVER OUR STORY</span>
+
+            <h1>
+
+                Travel Beyond<br>
+
+                <span>Boundaries.</span>
+
+            </h1>
+
+            <p>
+
+                We believe every journey tells a story.
+
+                Since 2015, GoVenture has been creating meaningful
+
+                travel experiences and unforgettable memories
+
+                across the world.
+
+            </p>
+
+            <a href="./package.html" class="primary-btn">
+
+                Explore Our Packages →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- OUR STORY -->
+
+    <section class="section">
+
+        <div class="container story-grid reveal">
+
+            <div class="story-image">
+
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1000"
+
+                     alt="Beautiful mountain lake travel destination">
+
+                <div class="experience">
+
+                    <h3>11+</h3>
+
+                    <p>Years of Experience</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="story-content">
+
+                <span class="tag">WHO WE ARE</span>
+
+                <h2>Creating Journeys That Become Memories</h2>
+
+                <p>
+
+                    GoVenture Travels started in 2015 with a simple
+
+                    dream — making travel accessible, enjoyable
+
+                    and memorable for everyone.
+
+                </p>
+
+                <p>
+
+                    What began as a small travel initiative has
+
+                    grown into a travel company offering carefully
+
+                    planned domestic and international experiences.
+
+                </p>
+
+
+                <ul class="story-points">
+
+                    <li><span>✓</span> Carefully Planned Travel Experiences</li>
+
+                    <li><span>✓</span> Affordable Travel Packages</li>
+
+                    <li><span>✓</span> Customer-Focused Services</li>
+
+                    <li><span>✓</span> Safe and Comfortable Journeys</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MISSION / VISION / VALUES -->
+
+    <section class="section values-section">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <small>WHAT DRIVES US</small>
+
+                <h2>Our Purpose & Values</h2>
+
+                <p>
+
+                    Everything we do is guided by our passion
+
+                    for travel and our commitment to excellence.
+
+                </p>
+
+            </div>
+
+
+            <div class="values-grid">
+
+
+                <div class="value-card reveal">
+
+                    <div class="value-icon">🌍</div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+
+                        To become one of India's most trusted
+
+                        travel companies by connecting people
+
+                        with extraordinary destinations and experiences.
+
+                    </p>
+
+                </div>
+
+
+                <div class="value-card reveal">
+
+                    <div class="value-icon">✈️</div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+
+                        To provide affordable tour packages,
+
+                        comfortable journeys, exceptional service
+
+                        and unforgettable travel memories.
+
+                    </p>
+
+                </div>
+
+
+                <div class="value-card reveal">
+
+                    <div class="value-icon">🤝</div>
+
+                    <h3>Our Values</h3>
+
+                    <p>
+
+                        Trust, transparency, customer satisfaction
+
+                        and responsible tourism are at the heart
+
+                        of everything we do.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TEAM -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <small>THE PEOPLE BEHIND THE JOURNEY</small>
+
+                <h2>Meet Our Team</h2>
+
+                <p>
+
+                    Passionate people working together
+
+                    to make every journey special.
+
+                </p>
+
+            </div>
+
+
+            <div class="team-grid">
+
+
+                <div class="team-card reveal">
+
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"
+
+                         alt="Rahul Sharma">
+
+                    <div class="team-info">
+
+                        <h3>Rahul Sharma</h3>
+
+                        <p>Founder</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="team-card reveal">
+
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+
+                         alt="Anjali Nair">
+
+                    <div class="team-info">
+
+                        <h3>Anjali Nair</h3>
+
+                        <p>Tour Manager</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="team-card reveal">
+
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600"
+
+                         alt="Vikram Singh">
+
+                    <div class="team-info">
+
+                        <h3>Vikram Singh</h3>
+
+                        <p>Travel Guide</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="team-card reveal">
+
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600"
+
+                         alt="Sneha Patel">
+
+                    <div class="team-info">
+
+                        <h3>Sneha Patel</h3>
+
+                        <p>Customer Support</p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- JOURNEY -->
+
+    <section class="section journey-section">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <small>OUR MILESTONES</small>
+
+                <h2>The Journey So Far</h2>
+
+                <p>
+
+                    A look back at the moments that shaped
+
+                    the GoVenture story.
+
+                </p>
+
+            </div>
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item reveal">
+
+                    <div class="timeline-year">2015</div>
+
+                    <div class="timeline-content">
+
+                        <h3>The Beginning</h3>
+
+                        <p>
+
+                            GoVenture started with a mission
+
+                            to make travel easy and affordable.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item reveal">
+
+                    <div class="timeline-year">2018</div>
+
+                    <div class="timeline-content">
+
+                        <h3>5000 Happy Customers</h3>
+
+                        <p>
+
+                            Reached an important milestone
+
+                            through customer trust and support.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item reveal">
+
+                    <div class="timeline-year">2022</div>
+
+                    <div class="timeline-content">
+
+                        <h3>International Expansion</h3>
+
+                        <p>
+
+                            Expanded our travel experiences
+
+                            to international destinations.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item reveal">
+
+                    <div class="timeline-year">2026</div>
+
+                    <div class="timeline-content">
+
+                        <h3>Growing Together</h3>
+
+                        <p>
+
+                            Continuing our journey with
+
+                            15,000+ happy travellers.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- STATISTICS -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="stats-grid reveal">
+
+
+                <div class="stat">
+
+                    <h2>11+</h2>
+
+                    <p>Years of Experience</p>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <h2>15K+</h2>
+
+                    <p>Happy Travellers</p>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <h2>50+</h2>
+
+                    <p>Destinations</p>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <h2>98%</h2>
+
+                    <p>Customer Satisfaction</p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <div class="container reveal">
+
+            <h2>Your Next Adventure Starts Here.</h2>
+
+            <p>
+
+                Discover new destinations, experience different cultures
+
+                and create memories that last forever.
+
+            </p>
+
+            <a href="./contact.html" class="primary-btn">
+
+                Plan Your Journey →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+
+            <div>
+
+                <h3>GoVenture Travels</h3>
+
+                <p>
+
+                    Explore more. Experience more.
+
+                    Live more. Your journey begins with us.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+
+                    <a href="./home.html">Home</a>
+
+                    <a href="./about.html">About Us</a>
+
+                    <a href="./package.html">Packages</a>
+
+                    <a href="./gallery.html">Gallery</a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <div class="footer-links">
+
+                    <a href="./contact.html">Contact Us</a>
+
+                    <a href="mailto:info@goventure.com">Email Us</a>
+
+                    <a href="./package.html">Explore Packages</a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 GoVenture Travels. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+
+        // MOBILE MENU
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navLinks = document.getElementById("navLinks");
+
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.innerHTML = isOpen ? "✕" : "☰";
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                menuBtn.innerHTML = "☰";
+
+            });
+
+        });
+
+
+        // SCROLL REVEAL ANIMATION
+
+        const observer = new IntersectionObserver(
+
+            function (entries) {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+
+                threshold: 0.12
+
+            }
+
+        );
+
+
+        document.querySelectorAll(".reveal").forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>
